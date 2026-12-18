@@ -329,7 +329,7 @@ def wafer_map(df_waf, wafer_cols, mode='WIW',
             sm,
             cax=cbar_ax,
             orientation='horizontal',
-            label='Thickness (Å)'
+            label=r'Thickness ($\mathring{\mathrm{A}}$)'
         )
 
     # 11. 그래프 설정
@@ -442,11 +442,12 @@ def fdc_trend(df_recipe, wafer_no):
         )
 
         # 그래프 제목
+        angstrom = r'$\mathring{\mathrm{A}}$'
         ax.set_title(
             f'{fdc_names[i]}\n'
             f'Wafer: {wafer_no} | '
-            f'Center THK: {center_thk:.2f} \u00c5 | '
-            f'Total THK: {total_thk:.2f} \u00c5 | '
+            f'Center THK: {center_thk:.2f} {angstrom} | '
+            f'Total THK: {total_thk:.2f} {angstrom} | '
             f'Uniformity: {uniformity:.2f}%',
             fontsize=10
         )
