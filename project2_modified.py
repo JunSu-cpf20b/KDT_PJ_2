@@ -445,8 +445,8 @@ def fdc_trend(df_recipe, wafer_no):
         ax.set_title(
             f'{fdc_names[i]}\n'
             f'Wafer: {wafer_no} | '
-            f'Center THK: {center_thk:.2f} Å | '
-            f'Total THK: {total_thk:.2f} Å | '
+            f'Center THK: {center_thk:.2f} \u00c5 | '
+            f'Total THK: {total_thk:.2f} \u00c5 | '
             f'Uniformity: {uniformity:.2f}%',
             fontsize=10
         )
