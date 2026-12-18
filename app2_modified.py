@@ -18,6 +18,12 @@ from project2_modified import load_data, anova_pro, wafer_map, fdc_trend, \
     cpk_pro, OLS_pro, OLS_selection, make_coef_df, recipe_comb_pro, corr_heatmap, regression_app
 import matplotlib.pyplot as plt
 
+
+# ----------------------
+import matplotlib.font_manager as fm
+import os
+import platform
+
 # OS별 한글 폰트 자동 설정
 system_name = platform.system()
 
