@@ -39,6 +39,11 @@ else:  # Linux (Streamlit Cloud 등)
     plt.rcParams["font.family"] = font_name
     plt.rc('font', family='NanumGothic')
 
+# koreanize_matplotlib 등을 사용 중이라면 반드시 그 import 문 아래에 작성하세요.
+plt.rcParams['font.family'] = 'sans-serif'
+plt.rcParams['font.sans-serif'] = ['NanumGothic', 'Malgun Gothic', 'DejaVu Sans']
+plt.rcParams['axes.unicode_minus'] = False
+
 # 마이너스 기호 깨짐 방지
 plt.rcParams['axes.unicode_minus'] = False
 
