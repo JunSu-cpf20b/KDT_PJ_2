@@ -27,18 +27,20 @@ import platform
 # OS별 한글 폰트 자동 설정
 system_name = platform.system()
 
+plt.rcParams['font.family'] = 'sans-serif'
+
 if system_name == 'Windows':
-    plt.rc('font', family='Malgun Gothic')
+    plt.rcParams['font.sans-serif'] = ['Malgun Gothic', 'DejaVu Sans']
 elif system_name == 'Darwin':  # macOS
-    plt.rc('font', family='AppleGothic')
+    plt.rcParams['font.sans-serif'] = ['AppleGothic', 'DejaVu Sans']
 else:  # Linux (Streamlit Cloud 등)
     font_path = "/usr/share/fonts/truetype/nanum/NanumGothic.ttf"
     if os.path.exists(font_path):
         fm.fontManager.addfont(font_path)
-    font_name = fm.FontProperties(fname=font_path).get_name()
-    plt.rcParams["font.family"] = font_name
-    plt.rc('font', family='NanumGothic')
-
+        font_name = fm.FontProperties(fname=font_path).get_name()
+        plt.rcParams['font.sans-serif'] = [font_name, 'DejaVu Sans']
+    else:
+        plt.rcParams['font.sans-serif'] = ['DejaVu Sans']
 
 # 마이너스 기호 깨짐 방지
 plt.rcParams['axes.unicode_minus'] = False
